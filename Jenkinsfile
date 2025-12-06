@@ -65,7 +65,7 @@ pipeline {
 
                     // Generate JSON report - output to stdout and redirect
                     sh """
-                        docker run --rm aquasec/trivy:latest image \
+                        docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image \
                         --exit-code 0 \
                         --format json \
                         --severity ${TRIVY_SEVERITY} \
@@ -77,7 +77,7 @@ pipeline {
 
                     // Generate HTML report - output to stdout and redirect
                     sh """
-                        docker run --rm aquasec/trivy:latest image \
+                        docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image \
                         --exit-code 0 \
                         --format template \
                         --template "@/contrib/html.tpl" \
