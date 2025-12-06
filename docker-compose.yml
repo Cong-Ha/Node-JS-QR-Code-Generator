@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  qr-generator:
+    image: uzomaki/qr-code-generator:latest
+    container_name: qr-code-generator
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./store:/app/store
+    restart: unless-stopped
